@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=1100"
+  />
+
+  <title>Internal Information - FUN Laboratory, Hallym University</title>
+
+  <!-- Google Font -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome -->
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    :root {
+      --fun-blue: #0077f9;
+      --fun-orange: #ff8e0c;
+      --fun-green: #65d229;
+      --fun-blue-ink: #0053b3;
+      --fun-stripe: linear-gradient(90deg, var(--fun-blue), var(--fun-orange), var(--fun-green));
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: none;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100%;
+      background: #d7dddc;
+      font-family: "Inter", sans-serif;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    a {
+      color: var(--fun-blue-ink);
+    }
+
+    .page-wrapper {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .a4-page {
+      width: 100%;
+      max-width: 270mm;
+      min-height: 100vh;
+      background: #edf0ed;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      padding-left: 30px;
+      padding-right: 30px;
+    }
+
+    .hero {
+      padding-top: 30px;
+      padding-bottom: 20px;
+      background: linear-gradient(110deg, #dbe4eb, #e8e0d6 52%, #dce6d7);
+      border-bottom: 4px solid transparent;
+      border-image: var(--fun-stripe) 1;
+      text-align: center;
+    }
+
+    .hero img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      color: #101820;
+      margin-bottom: 5px;
+    }
+
+    section {
+      padding-top: 30px;
+      padding-bottom: 30px;
+      border-top: 1px solid #d7dddc;
+    }
+
+    .section-title {
+      font-size: 25px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 15px;
+      letter-spacing: -0.5px;
+    }
+
+    .about-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #374151;
+      text-align: justify;
+      margin-bottom: 10px;
+    }
+
+    .student-list,
+    .journal-list {
+      display: flex;
+      flex-direction: column;
+      text-align: justify;
+      list-style-position: outside;
+    }
+
+    .student-list {
+      padding-left: 14px;
+    }
+
+    .student-item {
+      line-height: 1.7;
+      color: #4b5563;
+      font-size: 15px;
+    }
+
+    .journal-list {
+      padding-left: 30px;
+    }
+
+    footer {
+      padding-top: 20px;
+      padding-bottom: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #4b5563;
+      background: #dfe8db;
+      border-top: 4px solid transparent;
+      border-image: var(--fun-stripe) 1;
+      margin-top: auto;
+    }
+
+    @media screen and (max-width: 600px) {
+      .container {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+
+      .journal-list,
+      .student-list {
+        padding-left: 20px;
+      }
+    }
+
+
+</style>
+
+</head>
+
+<body>
+
+  <!-- =======================================================
+       PAGE WRAPPER
+  ======================================================== -->
+
+  <div class="page-wrapper">
+
+    <div class="a4-page" id="home">
+
+      <!-- header -->
+
+      <div class="hero">
+
+        <div class="container">
+
+          <img src="funlab.png" width="293" height="86">
+
+          <h1>
+            <br>Internal Information
+          </h1>
+
+        </div>
+
+      </div>
+
+      <!-- about -->
+
+      <section>
+        <div class="container">
+          <h2 class="section-title">
+            Introduction
+          </h2>
+
+          <p class="about-text">
+            This page is for members of the FUN lab only.
+          </p>
+
+          </br>
+
+          <h2 class="section-title">Internet Access</h2>
+
+          <ul style="list-style-type:square" class="student-list">
+            <li class="student-item">WiFi SSID: FUNlab &emsp; Password: FUNlab2020!</li>
+            <li class="student-item">WiFi SSID: Hallym WiFi &emsp; Password: 1111133333</li>
+          </ul>
+
+          </br>
+
+          <h2 class="section-title">Printer</h2>
+
+          <ul style="list-style-type:square" class="student-list">
+            <li class="student-item">Step 1: Wirelessly access the FUNlab WiFi network</li>
+            <li class="student-item">Step 2: Add the printer via IP address at 10.0.0.10</li>
+      			<li class="student-item">Step 3: Add the scanner using the same IP address above</li>
+      		</ul>
+          <p class="about-text"><i>Note: The printer is located at room #1207, Engineering Building</i></p>
+
+          </br>
+
+
+          <h2 class="section-title">Research Orientation</h2> &emsp; <a href="/Orientation.pdf">Download here</a>
+
+          </br></br>
+
+          <h2 class="section-title">Powerpoint template</h2> &emsp; <a href="/pptxtemplate.pptx">Download here</a>
+
+          </br></br>
+
+          <h2 class="section-title">Potential Journals</h2>
+
+            <ol style="list-style-type:decimal" class="journal-list">
+              <li class="student-item">IEEE Communications Surveys and Tutorials (IEEE)</li>
+              <li class="student-item">Proceedings of the IEEE (IEEE)</li>
+              <li class="student-item">IEEE Wireless Communications (IEEE)</li>
+              <li class="student-item">Computer Science Review (Elsevier)</li>
+              <li class="student-item">IEEE Journal on Selected Areas in Communications (IEEE)</li>
+              <li class="student-item">Information Fusion (Elsevier)</li>
+              <li class="student-item">IEEE Internet of Things Journal (IEEE)</li>
+              <li class="student-item">ACM Computing Surveys (ACM)</li>
+              <li class="student-item">Journal of Network and Computer Applications (Elsevier)</li>
+              <li class="student-item">Artificial Intelligence (Elsevier)</li>
+              <li class="student-item">IEEE Transactions on Services Computing (IEEE)</li>
+              <li class="student-item">IEEE Communications Magazine (IEEE)</li>
+              <li class="student-item">IEEE Transactions on Network Science and Engineering (IEEE)</li>
+              <li class="student-item">Artificial Intelligence Review (Springer)</li>
+              <li class="student-item">IEEE Network (IEEE)</li>
+              <li class="student-item">IEEE Transactions on Multimedia (IEEE)</li>
+              <li class="student-item">Engineering Applications of Artificial Intelligence (Elsevier)</li>
+              <li class="student-item">IEEE Transactions on Dependable and Secure Computing (IEEE)</li>
+              <li class="student-item">IEEE Transactions on Wireless Communications (IEEE)</li>
+              <li class="student-item">Expert Systems with Applications (Elsevier)</li>
+              <li class="student-item">Journal of Big Data (Springer)</li>
+              <li class="student-item">Information Sciences (Elsevier)</li>
+              <li class="student-item">Future Generation Computer Systems (Elsevier)</li>
+              <li class="student-item">IEEE Transactions on Cognitive Communications and Networking (IEEE)</li>
+              <li class="student-item">Reliability Engineering & System Safety (Elsevier)</li>
+              <li class="student-item">IEEE Transactions on Communications (IEEE)</li>
+              <li class="student-item">IEEE Transactions on Mobile Computing (IEEE)</li>
+              <li class="student-item">IEEE Vehicular Technology Magazine (IEEE)</li>
+              <li class="student-item">IEEE Transactions on Information Forensics and Security (IEEE)</li>
+              <li class="student-item">Digital Communications and Networks (Elsevier)</li>
+              <li class="student-item">IEEE Transactions on Cloud Computing (IEEE)</li>
+              <li class="student-item">ACM Transactions on Internet Technology (ACM)</li>
+              <li class="student-item">Knowledge-Based Systems (Elsevier)</li>
+              <li class="student-item">IEEE Transactions on Vehicular Technology (IEEE)</li>
+              <li class="student-item">Computer Networks (Elsevier)</li>
+              <li class="student-item">ACM Transactions on Multimedia Computing Communications and Applications (ACM)</li>
+              <li class="student-item">Vehicular Communications (Elsevier)</li>
+              <li class="student-item">Computer Communications (Elsevier)</li>
+              <li class="student-item">Internet of Things (Elsevier)</li>
+              <li class="student-item">Virtual Reality (Springer)</li>
+              <li class="student-item">IEEE Sensors Journal (IEEE)</li>
+              <li class="student-item">Journal of Information Security and Applications (Elsevier)</li>
+              <li class="student-item">Computers & Security (Elsevier)</li>
+              <li class="student-item">ACM Transactions on Information Systems (ACM)</li>
+              <li class="student-item">IEEE-ACM Transactions on Networking (IEEE/ACM)</li>
+              <li class="student-item">IEEE Systems Journal (IEEE)</li>
+              <li class="student-item">IEEE Transactions on Network and Service Management (IEEE)</li>
+              <li class="student-item">IEEE Internet Computing (IEEE)</li>
+              <li class="student-item">ACM Transactions on Sensor Networks (ACM)</li>
+              <li class="student-item">IEEE Security and Privacy (IEEE)</li>
+              <li class="student-item">ACM Transactions on Privacy and Security (ACM)</li>
+              <li class="student-item">IEEE Pervasive Computing (IEEE)</li>
+            </ol>
+
+          </br>
+
+          <h2 class="section-title">Potential Conferences</h2>
+            <ol style="list-style-type:decimal" class="journal-list">
+              <li class="student-item">AAAI Conference on Artificial Intelligence (AAAI)</li>
+              <li class="student-item">IEEE Conference on Computer Communications (INFOCOM)</li>
+              <li class="student-item">ACM International Conference on Mobile Computing and Networking (MobiCom)</li>
+              <li class="student-item">ACM Conference on Computer and Communications Security (CCS)</li>
+              <li class="student-item">IEEE International Conference on Communication (ICC)</li>
+              <li class="student-item">ACM Conference on Human Factors in Computing Systems (CHI)</li>
+              <li class="student-item">ACM Multimedia Conference (MM)</li>
+              <li class="student-item">IEEE Symposium on Security and Privacy (S&P)</li>
+              <li class="student-item">ACM Web Conference (WWW)</li>
+              <li class="student-item">ACM Conference on Embedded Networked Sensor Systems (SenSys)</li>
+              <li class="student-item">USENIX Security Symposium (Security)</li>
+              <li class="student-item">ACM International Conference on Mobile Systems, Application and Services (MobiSys)</li>
+              <li class="student-item">ACM International Symposium on Mobile Ad Hoc Networking and Computing (MobiHoc)</li>
+              <li class="student-item">IEEE International Conference on Pervasive Computing and Communications (PerCom)</li>
+            </ol>
+
+        </div>
+    </section>
+
+
+      <!-- =======================================================
+           FOOTER
+      ======================================================== -->
+      <footer>
+        © 2026 FUN Lab, Hallym University
+      </footer>
+
+
+    </div>
+
+  </div>
+
+
+  <!-- =======================================================
+       SCRIPT
+  ======================================================== -->
+
+  
+
+
+
+  <!-- Bootstrap core JavaScript -->
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Plugin JavaScript -->
+  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+
+  <!-- Custom JavaScript for this theme -->
+  <script src="js/scrolling-nav.js"></script>
+
+
+  <!-- Default Statcounter code for PSHH lab
+  https://pshhlab.github.io -->
+  <script type="text/javascript">
+  var sc_project=12714332; 
+  var sc_invisible=0; 
+  var sc_security="8873dfa3"; 
+  var sc_text=2; 
+  var scJsHost = "https://";
+  document.write("<sc"+"ript type='text/javascript' src='" +
+  scJsHost+
+  "statcounter.com/counter/counter.js'></"+"script>");
+  </script>
+  <noscript><div class="statcounter"><a title="Web Analytics
+  Made Easy - Statcounter" href="https://statcounter.com/"
+  target="_blank"><img class="statcounter"
+  src="https://c.statcounter.com/12714332/0/8873dfa3/0/"
+  alt="Web Analytics Made Easy - Statcounter"
+  referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+  <!-- End of Statcounter Code -->  
+
+</body>
+
+</html>

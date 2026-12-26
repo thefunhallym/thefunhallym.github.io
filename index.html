@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Future Ultra-intelligent Networking (FUN) Laboratory, Hallym University</title>
+
+  <!-- Google Font -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome -->
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    :root {
+      --fun-blue: #0077f9;
+      --fun-orange: #ff8e0c;
+      --fun-green: #65d229;
+      --fun-blue-ink: #0053b3;
+      --fun-stripe: linear-gradient(90deg, var(--fun-blue), var(--fun-orange), var(--fun-green));
+    }
+
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: none;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100%;
+      background: #d7dddc;
+      font-family: "Inter", sans-serif;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    a {
+      color: var(--fun-blue-ink);
+    }
+
+    /* =======================================================
+       RESPONSIVE A4 LAYOUT
+    ======================================================= */
+
+    .page-wrapper {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .a4-page {
+      width: 100%;
+      max-width: 270mm;
+      min-height: 100vh;
+      background: #edf0ed;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =======================================================
+       CONTENT
+    ======================================================= */
+
+    .container {
+      width: 100%;
+      padding-left: 30px;
+      padding-right: 30px;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding-top: 30px;
+      padding-bottom: 20px;
+      background: linear-gradient(110deg, #dbe4eb, #e8e0d6 52%, #dce6d7);
+      border-top: 5px solid transparent;
+      border-image: var(--fun-stripe) 1;
+      text-align: center;
+    }
+
+    .hero img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .hero p {
+      font-size: 14px;
+      color: #334c66;
+      font-weight: 400;
+    }
+
+    /* =======================================================
+       SLIDER NAVIGATION
+    ======================================================= */
+
+    .slider-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #edf0ed;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 15px 20px;
+    }
+
+    .nav-btn {
+      padding: 10px 20px;
+      border-radius: 30px;
+      background: transparent;
+      color: #4b5563;
+      font-weight: 500;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .nav-btn:focus-visible {
+      outline: 2px solid var(--fun-blue);
+      outline-offset: 2px;
+    }
+
+    .nav-btn.active {
+      background: var(--fun-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+    }
+
+    .nav-btn.active[data-selected-color] {
+      background: color-mix(in srgb, var(--nav-selected-color) 70%, #edf0ed);
+      color: #ffffff;
+    }
+
+    @media (any-hover: hover) {
+      .nav-btn:not(.active):hover {
+        background: color-mix(in srgb, var(--nav-hover-color, var(--fun-orange)) 30%, #edf0ed);
+        color: #101820;
+        text-decoration: none;
+      }
+    }
+
+    /* =======================================================
+       SLIDESHOW CONTAINER (DYNAMIC HEIGHT)
+    ======================================================= */
+
+    .slider-container {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      background: #edf0ed;
+      transition: height 0.4s ease-in-out;
+    }
+
+    .slider-track {
+      display: flex;
+      align-items: flex-start; /* Ensures children do not stretch to the tallest slide */
+      width: 100%;
+      cursor: grab;
+      will-change: transform;
+    }
+
+    .slider-track:active {
+      cursor: grabbing;
+    }
+
+    .slide-section {
+      flex: 0 0 100%;
+      width: 100%;
+      padding: 40px 0;
+
+    }
+
+    /* SECTION */
+
+    section {
+      padding-top: 30px;
+      padding-bottom: 30px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .section-title {
+      font-size: 25px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 15px;
+      letter-spacing: -0.5px;
+    }
+
+    /* ABOUT */
+
+    .about-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #374151;
+      text-align: justify;
+      margin-bottom: 10px;
+    }
+
+    /* PROJECT TABLE STYLE */
+
+    .project-list {
+      display: flex;
+      flex-direction: column;
+
+    }
+
+    .project-item {
+      display: grid;
+      grid-template-columns: 1fr 155px;
+      gap: 5px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .project-time {
+      font-style: italic;
+      color: #4b5563;
+      text-align: right;
+      font-size: 15px;
+      padding-top: 4px;
+    }
+
+    .project-content p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #6b7280;
+    }
+
+    /* =======================================================
+      MEMBER BIOGRAPHY
+    ======================================================= */
+
+    .member-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 10px 0;
+    }
+
+    /* Shared dimensions for the container and its image */
+    .photo-container, .member-photo {
+      width: 110px;
+      height: 123px;
+      flex-shrink: 0;
+    }
+
+    .photo-container {
+      position: relative;
+    }
+
+    .member-photo {
+      display: block;
+      border-radius: 8%;
+      object-fit: cover;
+      border: 2px solid #f3f4f6;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .08);
+    }
+
+    .member-info {
+      flex: 1;
+    }
+
+    .flag-icon {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 26px;
+      height: 20px;
+      border: 1px solid #f3f4f6;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2); /* Added back for visual quality */
+      background-size: cover;
+    }
+
+    .contact-line {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: slategray;
+        font-size: 0.85rem;   /* ≈ <font size="2"> */
+        font-style: italic;
+    }
+
+    .contact-line .material-symbols-outlined {
+        font-size: 20px;
+        line-height: 1;
+        display: block;
+    }
+
+    /* STUDENT */
+
+    .student-list,
+    .journal-list,
+    .patent-list {
+      display: flex;
+      flex-direction: column;
+      text-align: justify;
+      list-style-position: outside;
+    }
+
+    .student-list {
+      padding-left: 14px;
+    }
+
+    .student-item {
+      line-height: 1.7;
+      color: #4b5563;
+      font-size: 15px;
+    }
+
+    .journal-list {
+      padding-left: 30px;
+    }
+
+    .patent-list {
+      padding-left: 20px;
+    }
+
+    /* MEMBER DIVIDER */
+
+    .member-divider {
+      position: relative;
+      text-align: center;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .member-divider span {
+      display: inline-block;
+      position: relative;
+      top: 10px;
+      padding: 0 14px;
+      background: #edf0ed;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: #9ca3af;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding-top: 20px;
+      padding-bottom: 20px;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      font-size: 13px;
+      color: #6b7280;
+      background: #dfe8db;
+      color: #31542a;
+      border-image: var(--fun-stripe) 1;
+      margin-top: auto; /* Keeps footer at bottom */
+    }
+
+    /* TELEGRAM FLOATING BUTTON */
+
+    .telegram-floating {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 62px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #229ED9;
+      color: white;
+      text-decoration: none;
+      font-size: 28px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+      transition: 0.25s;
+      z-index: 9999;
+    }
+
+    .telegram-floating:hover {
+      transform: scale(1.08);
+    }
+
+    /* Responsive Adjustments */
+    @media screen and (max-width: 600px) {
+      .project-item {
+        grid-template-columns: 1fr;
+      }
+      .project-time {
+        text-align: left;
+        padding-top: 0;
+      }
+      .member-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .member-photo {
+        margin-bottom: 10px;
+      }
+      .container {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+      .journal-list, .patent-list, .student-list {
+        padding-left: 20px;
+      }
+    }
+
+    .lab-motto {
+      margin: 1.4rem auto 0;
+      text-align: center;
+      font-size: clamp(1rem, 2.4vw, 1.3rem);
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--fun-blue-ink);
+    }
+
+    .lab-motto span { display: inline-block; white-space: nowrap; }
+    .lab-motto span:nth-child(1) { color: var(--fun-blue); }
+    .lab-motto span:nth-child(2) { color: var(--fun-orange); }
+    .lab-motto span:nth-child(3) { color: var(--fun-green); }
+
+    @media (max-width: 480px) {
+      .lab-motto span { display: block; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lab-motto span { animation: lab-motto-in .55s ease-out both; }
+      .lab-motto span:nth-child(2) { animation-delay: .16s; }
+      .lab-motto span:nth-child(3) { animation-delay: .32s; }
+      @keyframes lab-motto-in {
+        from { opacity: 0; transform: translateY(.35em); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- =======================================================
+       PAGE WRAPPER
+  ======================================================== -->
+
+  <div class="page-wrapper">
+
+    <div class="a4-page" id="home">
+
+      <!-- header -->
+
+      <div class="hero">
+
+        <div class="container">
+
+          <img src="funlab.png" width="293" alt="Future Ultra-intelligent Networking (FUN) Lab">
+
+          <p style="font-size:16px"><br>Research Institute for Data Science and Artificial Intelligence, Hallym University, South Korea
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- about -->
+
+      <section style="border-top: none;">
+
+        <div class="container">
+
+          <p class="about-text">
+
+            The Future Ultra-intelligent Networking (FUN) Lab, led by <a target="_blank" rel="noopener noreferrer" href="https://nndao.github.io">Dr. Nhu-Ngoc Dao</a>, is part of the Research Institute for Data Science and Artificial Intelligence at Hallym University, South Korea. Our research explores fundamental challenges at the intersection of programmable networking, mobile computing, and wireless communications, with the goal of enabling intelligent, scalable, and privacy-aware networked systems for the 6G era and beyond. We warmly welcome students from Korea and around the world who are interested in joining our research group. For further information, please contact <a target="_blank" rel="noopener noreferrer" href="https://nndao.github.io">Ngoc</a>.
+
+          </p>
+          <blockquote class="lab-motto">
+            <span>Think smart</span> &sdot; <span>Research hard</span> &sdot; <span>Have FUN!</span>
+          </blockquote>
+
+        </div>
+
+      </section>
+
+      <!-- =======================================================
+           STICKY NAVIGATION FOR SLIDESHOW
+      ======================================================== -->
+      <nav class="slider-nav" id="slider-nav">
+        <a class="nav-btn" data-target="members">Members</a>
+        <a class="nav-btn" data-target="projects">Projects</a>
+        <a class="nav-btn" data-target="books">Books</a>
+        <a class="nav-btn" data-target="journals">Journals</a>
+        <a class="nav-btn" data-target="conferences">Conferences</a>
+        <a class="nav-btn" data-target="patents">Patents</a>
+      </nav>
+
+      <!-- =======================================================
+           SLIDESHOW TRACK
+      ======================================================== -->
+      <div class="slider-container" id="slider-container">
+        <div class="slider-track" id="slider-track">
+          
+          <!-- SLIDE: MEMBERS -->
+          <section class="slide-section" id="members">
+            <div class="container">
+
+              <div class="member-card">
+                  <div class="photo-container">
+                  <img src="members/nndao.jpeg" class="member-photo" style="border-radius: 50%; height: 110px; width: 110px;" onerror="this.src='members/default.png'">
+                      <!-- <span class="fi fi-kr flag-icon"></span><span class="fi fi-vn flag-icon" style="right: 29px;"></span> -->
+                  </div>
+                  <div class="member-info">
+                      <div class="student-item">
+                          <b>Nhu-Ngoc Dao</b> <br>Associate Professor, Director<br>
+                      </div>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">mail</span>
+                          <span>funlab4all@gmail.com</span>
+                      </div>
+                      <br>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">language</span>
+                          <span><a target="_blank" rel="noopener noreferrer" href="https://nndao.github.io">https://nndao.github.io</a></span>
+                      </div>                      
+                  </div>
+              </div>        
+              <div class="member-card">
+                  <div class="photo-container">
+                  <img src="members/tuan.jpg" class="member-photo" onerror="this.src='members/default.png'">
+                      <span class="fi fi-vn flag-icon"></span>
+                  </div>
+                  <div class="member-info">
+                      <div class="student-item">
+                          <b>Anh Tuan Nguyen</b> <br>PhD student since 09.2024<br>
+                      </div>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">mail</span>
+                          <span>24150553@sju.ac.kr</span>
+                      </div>
+                      <br>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">language</span>
+                      </div>                      
+                  </div>
+              </div>        
+              <div class="member-card">
+                  <div class="photo-container">
+                  <img src="members/phuoc.jpg" class="member-photo" onerror="this.src='members/default.png'">
+                      <span class="fi fi-vn flag-icon"></span>
+                  </div>
+                  <div class="member-info">
+                      <div class="student-item">
+                          <b>Minh Phuoc Nguyen</b> <br>MS (09.2024 – 08.2026), PhD student since 09.2026<br>
+                      </div>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">mail</span>
+                          <span>minhphuocdzvn@sju.ac.kr</span>
+                      </div>
+                      <br>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">language</span>
+                      </div>
+                      <br>                   
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">menu_book</span>
+                          <span>Automated AI-driven platform for comprehensive Kirby-Bauer antibiogram testing analysis [<a target="_blank" rel="noopener noreferrer" href="https://www.riss.kr/link?id=T17570634">RISS</a>]</span>
+                      </div>
+                      <br>                  
+                  </div>
+              </div>        
+              <div class="member-card">
+                  <div class="photo-container">
+                  <img src="members/huy.jpg" class="member-photo" onerror="this.src='members/default.png'">
+                      <span class="fi fi-vn flag-icon"></span>
+                  </div>
+                  <div class="member-info">
+                      <div class="student-item">
+                          <b>Quoc Huy Nguyen</b> <br>PhD student since 09.2026<br>
+                      </div>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">mail</span>
+                          <span>huy.nq1711@gmail.com</span>
+                      </div>
+                      <br>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">language</span>
+                      </div>                      
+                  </div>
+              </div>        
+              <div class="member-card">
+                  <div class="photo-container">
+                  <img src="members/rakibul.png" class="member-photo" onerror="this.src='members/default.png'">
+                      <span class="fi fi-bd flag-icon"></span>
+                  </div>
+                  <div class="member-info">
+                      <div class="student-item">
+                          <b>Md Rakibul Islam</b> <br>MS student since 03.2025<br>
+                      </div>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">mail</span>
+                          <span>rakibul@sju.ac.kr</span>
+                      </div>
+                      <br>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">language</span>
+                      </div>                      
+                  </div>
+              </div>        
+              <div class="member-card">
+                  <div class="photo-container">
+                  <img src="members/hung.jpg" class="member-photo" onerror="this.src='members/default.png'">
+                      <span class="fi fi-vn flag-icon"></span>
+                  </div>
+                  <div class="member-info">
+                      <div class="student-item">
+                          <b>Dai Viet Hung Tran</b> <br>MS student since 09.2026<br>
+                      </div>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">mail</span>
+                          <span>trandaiviethung2001@gmail.com</span>
+                      </div>
+                      <br>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">language</span>
+                      </div>                      
+                  </div>
+              </div>        
+              <div class="member-card">
+                  <div class="photo-container">
+                  <img src="members/saira.png" class="member-photo" onerror="this.src='members/default.png'">
+                      <span class="fi fi-pk flag-icon"></span>
+                  </div>
+                  <div class="member-info">
+                      <div class="student-item">
+                          <b>Saira Alvi</b> <br>MS student since 09.2026<br>
+                      </div>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">mail</span>
+                          <span>sairaalvi03@gmail.com</span>
+                      </div>
+                      <br>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">language</span>
+                      </div>                      
+                  </div>
+              </div>        
+
+              <div class="member-divider">
+                <span>Alumni</span>
+              </div>          
+
+              <div class="member-card">
+                  <div class="photo-container">
+                  <img src="members/samuel.png" class="member-photo" onerror="this.src='members/default.png'">
+                      <span class="fi fi-gb flag-icon"></span>
+                  </div>
+                  <div class="member-info">
+                      <div class="student-item">
+                          <b>Samuel Harry Gardner</b> <br>BS (03.2022 – 08.2024), MS (09.2024 – 08.2026)<br>
+                      </div>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">menu_book</span>
+                          <span>Intelligent multipath routing for multimedia services over unmanned aerial mobility networks [<a target="_blank" rel="noopener noreferrer" href="https://www.riss.kr/link?id=T17570701">RISS</a>]</span>
+                      </div>
+                      <br>                  
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">badge</span>
+                          <span>PhD student, Sejong University, South Korea</span>
+                      </div>                      
+                      <br>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">language</span>
+                          <span><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.co.kr/citations?hl=en&user=DaSj0l4AAAAJ&view_op=list_works&sortby=pubdate">Google Scholar</a></span>
+                      </div>                      
+                  </div>
+              </div>        
+              <div class="member-card">
+                  <div class="photo-container">
+                  <img src="members/mahrab.jpg" class="member-photo" onerror="this.src='members/default.png'">
+                      <span class="fi fi-bd flag-icon"></span>
+                  </div>
+                  <div class="member-info">
+                      <div class="student-item">
+                          <b>Md Mahrab Islam</b> <br>MS (09.2024 – 08.2026)<br>
+                      </div>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">menu_book</span>
+                          <span>Realtime trajectory similarity measurement in intelligent surveillance management systems [<a target="_blank" rel="noopener noreferrer" href="https://www.riss.kr/link?id=T17570740">RISS</a>]</span>
+                      </div>
+                      <br>                  
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">badge</span>
+                      </div>                      
+                      <br>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">language</span>
+                          <span><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/mehrab-sayem-7b4a7b146">Linkedin</a></span>
+                      </div>                      
+                  </div>
+              </div>        
+              <div class="member-card">
+                  <div class="photo-container">
+                  <img src="members/fayshal.png" class="member-photo" onerror="this.src='members/default.png'">
+                      <span class="fi fi-bd flag-icon"></span>
+                  </div>
+                  <div class="member-info">
+                      <div class="student-item">
+                          <b>Fayshal Ahmed</b> <br>MS (03.2023 – 02.2025)<br>
+                      </div>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">menu_book</span>
+                          <span>On QoE optimization for live streaming services in multi-user uplink RSMA networks [<a target="_blank" rel="noopener noreferrer" href="https://www.riss.kr/link?id=T17176347">RISS</a>]</span>
+                      </div>
+                      <br>                  
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">badge</span>
+                          <span>PhD student, Pukyong National University, South Korea</span>
+                      </div>                      
+                      <br>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">language</span>
+                          <span><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.co.kr/citations?hl=en&user=mvVOgiQAAAAJ&view_op=list_works&sortby=pubdate">Google Scholar</a> | <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/fayshal-ahmed-3331431b3">Linkedin</a></span>
+                      </div>                      
+                  </div>
+              </div>        
+              <div class="member-card">
+                  <div class="photo-container">
+                  <img src="members/haile.jpg" class="member-photo" onerror="this.src='members/default.png'">
+                      <span class="fi fi-et flag-icon"></span>
+                  </div>
+                  <div class="member-info">
+                      <div class="student-item">
+                          <b>Teshager Hailemariam Moges</b> <br>MS (09.2022 – 08.2024)<br>
+                      </div>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">menu_book</span>
+                          <span>Trajectory optimization for mission-critical UAV systems in SCMA networks [<a target="_blank" rel="noopener noreferrer" href="https://www.riss.kr/link?id=T17088690">RISS</a>]</span>
+                      </div>
+                      <br>                  
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">badge</span>
+                          <span>Lecturer, Wollo University, Ethiopia</span>
+                      </div>                      
+                      <br>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">language</span>
+                          <span><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.co.kr/citations?hl=en&user=UCzSsXsAAAAJ&view_op=list_works&sortby=pubdate">Google Scholar</a> | <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/hailemariammoges">Linkedin</a></span>
+                      </div>                      
+                  </div>
+              </div>        
+              <div class="member-card">
+                  <div class="photo-container">
+                  <img src="members/ntvinh.jpeg" class="member-photo" onerror="this.src='members/default.png'">
+                      <span class="fi fi-vn flag-icon"></span>
+                  </div>
+                  <div class="member-info">
+                      <div class="student-item">
+                          <b>The-Vinh Nguyen</b> <br>MS (09.2021 – 08.2023)<br>
+                      </div>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">menu_book</span>
+                          <span>QoE optimisation of video streaming services in RSMA networks: A deep reinforcement learning approach [<a target="_blank" rel="noopener noreferrer" href="https://www.riss.kr/link?id=T16824575">RISS</a>]</span>
+                      </div>
+                      <br>                  
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">badge</span>
+                          <span>R&D Engineer, LG Innotek, South Korea</span>
+                      </div>                      
+                      <br>
+                      <div class="contact-line">
+                          <span class="material-symbols-outlined">language</span>
+                          <span><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.co.kr/citations?hl=en&user=feW0IuEAAAAJ&view_op=list_works&sortby=pubdate">Google Scholar</a> | <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/vinhnguyenthe1998">Linkedin</a></span>
+                      </div>                      
+                  </div>
+              </div>        
+            </div>
+          </section>
+
+          <!-- SLIDE: PROJECTS -->
+          <section class="slide-section" id="projects">
+            <div class="container">
+              <div class="project-list">
+                <div class="project-item">
+                  <div class="project-content">
+                    <p>On resource-quality balancing in multimedia edge intelligence systems<br><i>Sponsor:</i> Hallym University (South Korea)</p>
+                  </div>
+                  <div class="project-time">11.2026 – 10.2027</div>
+                </div>
+                <div class="project-item">
+                  <div class="project-content">
+                    <p>Semantic resource optimization for 6G drone constellations<br><i>Sponsor:</i> Hallym University (South Korea)</p>
+                  </div>
+                  <div class="project-time">10.2026 – 09.2027</div>
+                </div>
+                <div class="project-item">
+                  <div class="project-content">
+                    <p>CeDyNet: Cell-dynamic aerial access point constellations for immersive infotainment mobilities<br><i>Sponsor:</i> NRF (South Korea)</p>
+                  </div>
+                  <div class="project-time">03.2026 – 02.2029</div>
+                </div>
+                <div class="project-item">
+                  <div class="project-content">
+                    <p>Sustainable beekeeping through drone-assisted beehive management with deep learning and geotagged resources<br><i>Sponsor:</i> ISIF Asia (APNIC Foundation)</p>
+                  </div>
+                  <div class="project-time">10.2025 – 03.2027</div>
+                </div>
+                <div class="project-item">
+                  <div class="project-content">
+                    <p>Development of end-to-end 8 ultra-communication and networking technologies<br><i>Sponsor:</i> IITP (South Korea)</p>
+                  </div>
+                  <div class="project-time">07.2022 – 12.2029</div>
+                </div>
+                <div class="project-item">
+                  <div class="project-content">
+                    <p>Assisting natural beekeeping in rural and remote areas using LoRa-based IoT and drones<br><i>Sponsor:</i> ISIF Asia (APNIC Foundation)</p>
+                  </div>
+                  <div class="project-time">01.2023 – 06.2024</div>
+                </div>
+                <div class="project-item">
+                  <div class="project-content">
+                    <p>Intelligent adaptive bitrate video streaming empowered by cross-tier user-centric edge caching systems<br><i>Sponsor:</i> NRF (South Korea)</p>
+                  </div>
+                  <div class="project-time">03.2021 – 02.2024</div>
+                </div>
+                <div class="project-item">
+                  <div class="project-content">
+                    <p>Hit ratio and content quality tradeoff for adaptive bitrate streaming in edge caching systems<br><i>Sponsor:</i> Sejong University (South Korea)</p>
+                  </div>
+                  <div class="project-time">03.2020 – 02.2021</div>
+                </div>
+              </div>
+            </div>
+          </section>
+      
+          <!-- SLIDE: BOOKS -->
+          <section class="slide-section" id="books">
+            <div class="container">
+              <ul style="list-style-type:square" class="student-list">
+                <li class="student-item"><b>Dao NN</b> et al. (Eds.), "Proceedings of the international conference on intelligence of things (ICIT)", Springer Cham, Switzerland, <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/978-3-031-15063-0">2022</a>, 2023 (<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/978-3-031-46573-4">vol. 1</a>, <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/978-3-031-46749-3">vol. 2</a>), 2024 (<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/978-3-031-75593-4">vol. 1</a>, <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/978-3-031-75596-5">vol. 2</a>), 2025 (<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/978-3-032-13102-7">vol. 1</a>, <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/978-3-032-13254-3">vol. 2</a>), and <a target="_blank" rel="noopener noreferrer" href="https://link.springer.com/book/9783032430809">2026</a>. [<a target="_blank" rel="noopener noreferrer" href="https://link.springer.com/conference/icit3">Springer</a>]</li>
+                <li class="student-item"><b>Dao NN</b> et al. (Eds.), "Proceedings of the international conference on explainable intelligence in digital twins (EIDT)", Springer Singapore, Singapore, <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/978-981-95-6111-7">2025</a>, <a target="_blank" rel="noopener noreferrer" href="https://link.springer.com/book/9789819277827">2026</a>. [<a target="_blank" rel="noopener noreferrer" href="https://link.springer.com/conference/eidt">Springer</a>]</li>
+                <li class="student-item"><b>Dao NN</b> et al. (Eds.), "Proceedings of the international conference on intelligent aerial access and applications (IAAA)", Springer Cham, Switzerland, <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/978-3-032-14935-0">2025</a>, <a target="_blank" rel="noopener noreferrer" href="https://link.springer.com/book/9783032402875">2026</a>. [<a target="_blank" rel="noopener noreferrer" href="https://link.springer.com/conference/iaaa">Springer</a>]</li>
+                <li class="student-item"><b>Dao NN</b> et al. (Eds.), "Proceedings of the international conference on advances in artificial intelligence and machine learning in big data processing (AAIMB)", Springer Cham, Switzerland, 2023 (<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/978-3-031-73065-8">vol. 1</a>, <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/978-3-031-73068-9">vol. 2</a>), and 2024 (<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/978-3-032-13026-6">vol. 1</a>, <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/978-3-032-13029-7">vol. 2</a>). [<a target="_blank" rel="noopener noreferrer" href="https://link.springer.com/conference/aaimb">Springer</a>]</li>
+              </ul>
+              <div class="member-divider">
+                <span>Chapters</span>
+              </div>          
+              <ul style="list-style-type:square" class="student-list">
+                <li class="student-item" style="list-style-type:disc"><b>Dao NN</b> et al., "Vulnerabilities in fog/edge computing from architectural perspectives", Chapter 8, in <i>Fog/edge computing for security, privacy, and applications</i>, Wu J and Chang W (Eds.), Springer Cham, Switzerland, 2021. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/978-3-030-57328-7_8">Springer</a>]</li>
+                <li class="student-item" style="list-style-type:disc"><b>Dao NN</b> et al., "Edge computing architectures", Chapter 2, in <i>Edge computing: Models, technologies and applications</i>, Taheri J and Deng S (Eds.), The Institution of Engineering and Technology (IET), London, UK, 2020. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1049/PBPC033E_ch2">IET</a>]</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- SLIDE: JOURNALS -->
+          <section class="slide-section" id="journals">
+            <div class="container">
+              <ol reversed style="list-style-type:decimal" class="journal-list">
+                <li class="student-item">Bui VH, <b>Dao NN</b>, Tran TL, Nguyen VH, and Hoang TM, "CSI-aware unequal error protection for semantic OFDM transmission", <i>Scientific Reports</i>. In press. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1038/s41598-026-83726-6">Springer Nature</a>]</li>
+                <li class="student-item">Tran KNT, Truong TP, Do TS, Ho MC, <b>Dao NN</b>, and Cho S, "Intelligent spectral efficiency maximization for OTFS-RSMA communications in high-mobility IoT networks", <i>IEEE Internet of Things Journal</i>. In press. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JIOT.2026.3751753">IEEE</a>]</li>
+                <li class="student-item">Do TS, Truong TP, Tran KNT, Mac HD, Kim J, Nguyen TH, <b>Dao NN</b>, and Cho S, "On energy efficiency for multi-flow semantic routing in multi-UAV relay networks", <i>Journal of Network and Computer Applications</i>, vol. 257, p. 104603, 2027. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.jnca.2026.104603">Elsevier</a>]</li>
+                <li class="student-item">Na W, Lee D, <b>Dao NN</b>, Hoang TM, and Cho S, "Beyond connectivity: Semantic communication unlocks the hyper-connected city with 6G", <i>IEEE Communications Magazine</i>, vol. 64, no. 12, pp. 184-191, 2026. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/MCOM.001.XXXXXXX">IEEE</a>]</li>
+                <li class="student-item">Do TS, Truong TP, Ho MC, Do QT, <b>Dao NN</b>, Kim H, and Cho S, "Optimal mean-field Stackelberg game-inspired resource allocation for scalable multi-modal semantic communications in 6G networks", <i>IEEE Transactions on Communications</i>, vol. 74, pp. 13640-13656, 2026. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TCOMM.2026.3729489">IEEE</a>]</li>
+                <li class="student-item">Hoang TM, Bui VK, Nguyen TH, Na W, <b>Dao NN</b>, and Lam SC, "Joint beamforming optimization for integrated sensing and communication in cell-free massive MIMO systems", <i>IEEE Transactions on Wireless Communications</i>, vol. 25, pp. 22687-22699, 2026. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TWC.2026.3727657">IEEE</a>]</li>
+                <li class="student-item">Han D, <b>Dao NN</b>, Cho S, and Na W, "Semantic-aware multipath TCP: Enhancing industrial IoT flexible manufacturing networks with GAN-based packet recovery", <i>IEEE Transactions on Industrial Informatics</i>, vol. 22, no. 9, pp. 8469-8480, 2026. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TII.2026.3693342">IEEE</a>]</li>
+                <li class="student-item">Do QT, Do TS, Truong TP, Won D, <b>Dao NN</b>, Noh W, and Cho S, "When meaning meets purpose: A survey on semantic and task-oriented communications", <i>Engineering Applications of Artificial Intelligence</i>, vol. 182, no. 3, p. 116063, 2026. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.engappai.2026.116063">Elsevier</a>]</li>
+                <li class="student-item">Sa'ad U, Na W, <b>Dao NN</b>, and Cho S, "Adversarial-aware multi-agent reinforcement learning for secure resource allocation in heterogeneous aerial access IoT networks", <i>ICT Express</i>, vol. 12, no. 4, pp. 957-962, 2026. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.icte.2026.06.012">Elsevier</a>]</li>
+                <li class="student-item">Sa'ad U, Na W, <b>Dao NN</b>, and Cho S, "Adaptive risk analysis framework for network-level moving target defense under adversarial intelligence uncertainty", <i>Computers & Security</i>, vol. 166, p. 104890, 2026. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.cose.2026.104890">Elsevier</a>]</li>
+                <li class="student-item">Truong TP, Tran NP, Oh J, Lee D, Tuong VD, <b>Dao NN</b>, and Cho S, "Energy efficiency in quantized MIMO-NOMA communication systems", <i>IEEE Transactions on Cognitive Communications and Networking</i>. vol. 12, pp. 6629-6642, 2026. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TCCN.2026.3670130">IEEE</a>]</li>
+                <li class="student-item">Sa'ad U, Na W, <b>Dao NN</b>, and Cho S, "Dynamic dependency-aware vulnerability and patch management for critical interconnected systems", <i>Journal of Network and Computer Applications</i>, vol. 248, p. 104436, 2026. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.jnca.2026.104436">Elsevier</a>]</li>
+                <li class="student-item">Tran AT, Truong TP, Won D, <b>Dao NN</b>, and Cho S, "Weighted sum-rate maximization in rate-splitting MISO downlink systems", <i>IEEE Transactions on Network Science and Engineering</i>, vol. 13, pp. 5522-5538, 2026. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TNSE.2025.3645935">IEEE</a>]</li>
+                <li class="student-item">Sa'ad U, Lakew DS, <b>Dao NN</b>, and Cho S, "HERALD: Hybrid ensemble approach for robust anomaly detection in encrypted DNS traffic", <i>Journal of Network and Computer Applications</i>, vol. 244, p. 104342, 2025. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.jnca.2025.104342">Elsevier</a>]</li>
+                <li class="student-item">Lee D, Jeon Y, Lee Y, <b>Dao NN</b>, Na W, and Cho S, "Energy and density-based stable election routing protocol for wireless IoT network", <i>Journal of Network and Computer Applications</i>, vol. 242, p. 104237, 2025. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.jnca.2025.104237">Elsevier</a>]</li>
+                <li class="student-item"><b>Moges TH</b>, Truong TP, Lakew DS, Huong TH, Hoang VT, <b>Dao NN</b>, and Cho S, "Age of information-aware trajectory optimization for time-sensitive UAV systems in uplink SCMA networks", <i>Computer Networks</i>, vol. 268, p. 111369, 2025. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.comnet.2025.111369">Elsevier</a>]</li>
+                <li class="student-item">Hoang TM, Pham TA, Nguyen VN, Doan DT, and <b>Dao NN</b>, "Leveraging edge intelligence for solar energy management in smart grids", <i>IEEE Access</i>, vol. 13, pp. 88093-88104, 2025. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ACCESS.2025.3570595">IEEE</a>]</li>
+                <li class="student-item"><b>Gardner SH</b>, Hoang TM, Na WS, <b>Dao NN</b>, and Cho S, "Metaverse meets distributed machine learning: A contemporary review on the development with privacy preserving concerns", <i>ICT Express</i>, vol. 11, no. 3, pp. 507-522, 2025. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.icte.2025.04.008">Elsevier</a>]</li>
+                <li class="student-item"><b>Ahmed F</b>, <b>Nguyen TV</b>, Tran NP, <b>Dao NN</b>, and Cho S, "Joint content popularity and audience retention-aware live streaming over RSMA edge networks", <i>Computer Networks</i>, vol. 265, p. 111301, 2025. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.comnet.2025.111301">Elsevier</a>]</li>
+                <li class="student-item">Truong TP, Nguyen TMT, Nguyen TV, <b>Dao NN</b>, and Cho S, "Energy efficiency in RSMA-enhanced active RIS-aided quantized downlink systems", <i>IEEE Journal on Selected Areas in Communications</i>, vol. 43, no. 3, pp. 834-850, 2025. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JSAC.2025.3531522">IEEE</a>]</li>
+                <li class="student-item">Truong TP, Nguyen HV, <b>Dao NN</b>, Noh W, and Cho S, "Orthogonalized RSMA based flexible multiple access in digital twin edge networks", <i>IEEE Transactions on Wireless Communications</i>, vol. 23, no. 12, pp. 18740-18756, 2024. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TWC.2024.3476383">IEEE</a>]</li>
+                <li class="student-item">Lakew DS, Tran AT, <b>Dao NN</b>, and Cho S, "Intelligent self-optimization for task offloading in LEO-MEC-assisted energy-harvesting-UAV systems", <i>IEEE Transactions on Network Science and Engineering</i>, vol. 11, no. 6, pp. 5135-5148, 2024. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TNSE.2023.3349321">IEEE</a>]</li>
+                <li class="student-item">Nguyen TH, Truong TP, Tran AT, <b>Dao NN</b>, Park L, and Cho S, "Intelligent heterogeneous aerial edge computing for advanced 5G access", <i>IEEE Transactions on Network Science and Engineering</i>, vol. 11, no. 4, pp. 3398-3411, 2024. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TNSE.2024.3371434">IEEE</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Na W, Cho S, and Dustdar S, "Toward privacy-sensitive heterogeneous hypercomputing", <i>IEEE Communications Magazine</i>, vol. 62, no. 4, pp. 24-30, 2024. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/MCOM.001.2300145">IEEE</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Tu NH, Hoang TD, Nguyen TH, Nguyen LV, Lee K, Park L, Na W, and Cho S, "A review on new technologies in 3GPP standards for 5G access and beyond", <i>Computer Networks</i>, vol. 245, p. 110370, 2024. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.comnet.2024.110370">Elsevier</a>]</li>
+                <li class="student-item">Kim N, Na W, Lakew DS, <b>Dao NN</b>, and Cho S, "DQN-based directional MAC protocol in wireless ad hoc network in Internet of things", <i>IEEE Internet of Things Journal</i>, vol. 11, no. 7, pp. 12918-12928, 2024. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JIOT.2023.3338562">IEEE</a>]</li>
+                <li class="student-item"><b>Nguyen TV</b>, Hua DT, Huong TH, Hoang VT, <b>Dao NN</b>, and Cho S, "Intelligent QoE management for IoMT streaming services in multi-user downlink RSMA networks", <i>IEEE Internet of Things Journal</i>, vol. 11, no. 7, pp. 12602-12618, 2024. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JIOT.2023.3334473">IEEE</a>]</li>
+                <li class="student-item">Tran NP, Truong TP, Do QT, <b>Dao NN</b>, and Cho S, "Joint wireless resource allocation and bitrate adaptation for QoE improvement in IRS-aided RSMA-enabled IoMT streaming systems", <i>Internet of Things</i>, vol. 25, p. 101145, 2024. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.iot.2024.101145">Elsevier</a>]</li>
+                <li class="student-item">Masood A, <b>Dao NN</b>, and Cho S, "Privacy-preserving intelligent content-caching scheme in heterogeneous aerial access networks", <i>Expert Systems with Applications</i>, vol. 243, p. 122834, 2024. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.eswa.2023.122834">Elsevier</a>]</li>
+                <li class="student-item">Samanta A, Pham QV, <b>Dao NN</b>, Muthanna A, and Cho S, "mISO: Incentivizing demand-agnostic microservices for edge-enabled IoT networks", <i>IEEE Transactions on Services Computing</i>, vol. 16, no. 5, pp. 3523-3536, 2023. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TSC.2023.3292362">IEEE</a>]</li>
+                <li class="student-item">Hua DT, Do QT, <b>Dao NN</b>, Nguyen TV, Lakew DS, and Cho S, "Learning-based reconfigurable intelligent surface-aided rate-splitting multiple access networks", <i>IEEE Internet of Things Journal</i>, vol. 10, no. 20, pp. 17603-17619, 2023. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JIOT.2023.3279196">IEEE</a>]</li>
+                <li class="student-item">Le AT, Do DT, <b>Dao NN</b>, Nguyen ND, and Silva A, "New look at secure performance of massive MIMO with low-resolution DACs", <i>ICT Express</i>, vol. 9, no. 4, pp. 608-613, 2023. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.icte.2022.09.004">Elsevier</a>]</li>
+                <li class="student-item"><b>Moges TH</b>, Lakew DS, Nguyen NP, <b>Dao NN</b>, and Cho S, "Cellular Internet of things: Use cases, technologies, and future work", <i>Internet of Things</i>, vol. 24, p. 100910, 2023. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.iot.2023.100910">Elsevier</a>]</li>
+                <li class="student-item">Masood A, Ha T, Lakew DS, <b>Dao NN</b>, and Cho S, "Intelligent TCP congestion control scheme in Internet of deep space things communication", <i>IEEE Transactions on Network Science and Engineering</i>, vol. 10, no. 3, pp. 1472-1486, 2023. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TNSE.2022.3212534">IEEE</a>]</li>
+                <li class="student-item">Lakew DS, Tran AT, <b>Dao NN</b>, and Cho S, "Intelligent offloading and resource allocation in heterogeneous aerial access IoT networks", <i>IEEE Internet of Things Journal</i>, vol. 10, no. 7, pp. 5704-5718, 2023. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JIOT.2022.3161571">IEEE</a>]</li>
+                <li class="student-item">Na W, Kim N, <b>Dao NN</b>, and Cho S, "Machine learning-based communication failure identification scheme for directional industrial IoT networks", <i>IEEE Systems Journal</i>, vol. 17, no. 1, pp. 1559-1568, 2023. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JSYST.2022.3192066">IEEE</a>]</li>
+                <li class="student-item">Truong TP, Tuong VD, <b>Dao NN</b>, and Cho S, "FlyReflect: Joint flying IRS trajectory and phase shift design using deep reinforcement learning", <i>IEEE Internet of Things Journal</i>, vol. 10, no. 5, pp. 4605-4620, 2023. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JIOT.2022.3218740">IEEE</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Tu NH, Thanh TT, Bao VNQ, Na W, and Cho S, "Neglected infrastructures for 6G–Underwater communications: How mature are they?", <i>Journal of Network and Computer Applications</i>, vol. 213, p. 103595, 2023. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.jnca.2023.103595">Elsevier</a>]</li>
+                <li class="student-item"><b>Nguyen TV</b>, Nguyen NP, Kim C, and <b>Dao NN</b>, "Intelligent aerial video streaming: Achievements and challenges", <i>Journal of Network and Computer Applications</i>, vol. 211, p. 103564, 2023. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.jnca.2022.103564">Elsevier</a>]</li>
+                <li class="student-item"><b>Nguyen TV</b>, Tran AT, <b>Dao NN</b>, Moon H, and Cho S, "Information fusion on delivery: A survey on the roles of mobile edge caching systems", <i>Information Fusion</i>, vol. 89, pp. 486-509, 2023. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.inffus.2022.08.029">Elsevier</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, "Internet of wearable things: Advancements and benefits from 6G technologies", <i>Future Generation Computer Systems</i>, vol. 138, pp. 172-184, 2023. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.future.2022.07.006">Elsevier</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Tran AT, Tu NH, Thanh TT, Bao VNQ, and Cho S, "A contemporary survey on live video streaming from a computation-driven perspective", <i>ACM Computing Surveys</i>, vol. 54, no. 10s, p. 202, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1145/3519552">ACM</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Do TH, Cho S, and Dustdar S, "Information revealed by vision: A review on the next-generation OCC standard for AIoV", <i>IT Professional</i>, vol. 24, no. 4, pp. 58-65, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/MITP.2022.3180354">IEEE</a>]</li>
+                <li class="student-item">Lakew DS, Tuong VD, <b>Dao NN</b>, and Cho S, "Adaptive partial offloading and resource harmonization in wireless edge computing-assisted IoE networks", <i>IEEE Transactions on Network Science and Engineering</i>, vol. 9, no. 5, pp. 3028-3044, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TNSE.2022.3153172">IEEE</a>]</li>
+                <li class="student-item">Vu DN, <b>Dao NN</b>, Na W, and Cho S, "Dynamic resource orchestration for service capability maximization in fog-enabled connected vehicle networks", <i>IEEE Transactions on Cloud Computing</i>, vol. 10, no. 3, pp. 1726-1737, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TCC.2020.3001289">IEEE</a>]</li>
+                <li class="student-item">Lakew DS, Na W, <b>Dao NN</b>, and Cho S, "Aerial energy orchestration for heterogeneous UAV-assisted wireless communications", <i>IEEE Systems Journal</i>, vol. 16, no. 2, pp. 2483-2494, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JSYST.2021.3075316">IEEE</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Phan TV, Sa'ad U, Kim J, Bauschert T, Do DT, and Cho S, "Securing heterogeneous IoT with intelligent DDoS attack behavior learning", <i>IEEE Systems Journal</i>, vol. 16, no. 2, pp. 1974-1983, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JSYST.2021.3084199">IEEE</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Vu DN, Na WS, Hoang TM, Do DT, and Cho S, "Adaptive bitrate streaming in multi-user downlink NOMA edge caching systems with imperfect SIC", <i>Computer Networks</i>, vol. 212, p. 109064, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.comnet.2022.109064">Elsevier</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Vu DN, Tran AT, Phan TV, Dustdar S, and Cho S, "On system stability in multitier roadside computing toward an intelligent transportation", <i>IEEE Transactions on Network Science and Engineering</i>, vol. 9, no. 3, pp. 1128-1138, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TNSE.2021.3133283">IEEE</a>]</li>
+                <li class="student-item">Truong TP, <b>Dao NN</b>, and Cho S, "HAMEC-RSMA: Enhanced aerial computing systems with rate splitting multiple access", <i>IEEE Access</i>, vol. 10, pp. 52398-52409, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ACCESS.2022.3173125">IEEE</a>]</li>
+                <li class="student-item">Na W, <b>Dao NN</b>, and Cho S, "Reinforcement-learning-based spatial resource identification for IoT D2D communications", <i>IEEE Systems Journal</i>, vol. 16, no. 1, pp. 1068-1079, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JSYST.2021.3087167">IEEE</a>]</li>
+                <li class="student-item">Nguyen TV, <b>Dao NN</b>, Tuong VD, Noh W, and Cho S, "User-aware and flexible proactive caching using LSTM and ensemble learning in IoT-MEC networks", <i>IEEE Internet of Things Journal</i>, vol. 9, no. 5, pp. 3251-3269, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JIOT.2021.3097768">IEEE</a>]</li>
+                <li class="student-item">Sahu SK, Mohapatra DP, Rout JK, Sahoo KS, Pham QV, and <b>Dao NN</b>, "A LSTM-FCNN based multi-class intrusion detection using scalable framework", <i>Computers and Electrical Engineering</i>, vol. 99, p. 107720, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.compeleceng.2022.107720">Elsevier</a>]</li>
+                <li class="student-item">Do DT, Le AT, Xuan Ha ND, and <b>Dao NN</b>, "Physical layer security for Internet of things via reconfigurable intelligent surface", <i>Future Generation Computer Systems</i>, vol. 126, pp. 330-339, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.future.2021.08.012">Elsevier</a>]</li>
+                <li class="student-item">Ramasubbareddy S, Ramasamy S, Sahoo KS, Kumar RL, Pham QV, and <b>Dao NN</b>, "CAVMS: Application-aware cloudlet adaption and VM selection framework for multi-cloudlet environment", <i>IEEE Systems Journal</i>, vol. 15, no. 4, pp. 5098-5106, 2021. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JSYST.2020.3029807">IEEE</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Ngo DT, Dinh NT, Phan TV, Vo ND, Cho S, and Braun T, "Hit ratio and content quality tradeoff for adaptive bitrate streaming in edge caching systems", <i>IEEE Systems Journal</i>, vol. 15, no. 4, pp. 5094-5097, 2021. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JSYST.2020.3019035">IEEE</a>]</li>
+                <li class="student-item">Tuong VD, <b>Dao NN</b>, Noh W, and Cho S, "Deep-reinforcement-learning-based hierarchical time-division-duplexing control for dense wireless and mobile networks", <i>IEEE Transactions on Wireless Communications</i>, vol. 20, no. 11, pp. 7135-7150, 2021. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TWC.2021.3080990">IEEE</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Pham QV, Tu NH, Thanh TT, Bao VNQ, Lakew DS, and Cho S, "Survey on aerial radio access networks: Toward a comprehensive 6G access infrastructure", <i>IEEE Communications Surveys and Tutorials</i>, vol. 23, no. 2, pp. 1193-1225, 2021. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/COMST.2021.3059644">IEEE</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Pham QV, Do DT, and Dustdar S, "The sky is the edge - Toward mobile coverage from the sky", <i>IEEE Internet Computing</i>, vol. 25, no. 2, pp. 101-108, 2021. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/MIC.2020.3033976">IEEE</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Na W, Tran AT, Nguyen DN, and Cho S, "Energy-efficient spectrum sensing for IoT devices", <i>IEEE Systems Journal</i>, vol. 15, no. 1, pp. 1077-1085, 2021. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JSYST.2020.2986030">IEEE</a>]</li>
+                <li class="student-item">Pham QD, <b>Dao NN</b>, Nguyen-Thanh T, Cho S, and Pham HC, "Detachable web-based learning framework to overcome immature ICT infrastructure toward smart education", <i>IEEE Access</i>, vol. 9, pp. 34951-34961, 2021. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ACCESS.2021.3062371">IEEE</a>]</li>
+                <li class="student-item">Lee C, Jang G, <b>Dao NN</b>, Lakew DS, Lee C, Cho S, "Competitive game theoretic clustering-based multiple UAV-assisted NB-IoT systems", <i>Electronics</i>, vol. 10, no. 3, p. 356, 2021. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.3390/electronics10030356">MDPI</a>]</li>
+                <li class="student-item">Nguyen CT, Pham QV, Pham HGT, <b>Dao NN</b>, and Hwang WJ, "Computation offloading in cognitive radio NOMA-enabled multi-access edge computing systems", <i>IET Communications</i>, vol. 14, no. 19, pp. 3404-3409, 2020. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1049/iet-com.2020.0344">IET</a>]</li>
+                <li class="student-item">Phan TV, Nguyen TG, <b>Dao NN</b>, Huong TT, Thanh NH, and Bauschert T, "DeepGuard: Efficient anomaly detection in SDN with fine-grained traffic flow monitoring", <i>IEEE Transactions on Network and Service Management</i>, vol. 17, no. 3, pp. 1349-1362, 2020. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/TNSM.2020.3004415">IEEE</a>]</li>
+                <li class="student-item">Lee Y, Jeong S, Masood A, Park L, <b>Dao NN</b>, and Cho S, "Trustful resource management for service allocation in fog-enabled intelligent transportation systems", <i>IEEE Access</i>, vol. 8, pp. 147313-147322, 2020. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ACCESS.2020.3015550">IEEE</a>]</li>
+                <li class="student-item">Tran AT, <b>Dao NN</b>, and Cho S, "Bitrate adaptation for video streaming services in edge caching systems", <i>IEEE Access</i>, vol. 8, pp. 135844-135852, 2020. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ACCESS.2020.3011517">IEEE</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Nguyen TT, Luong MQ, Nguyen-Thanh T, Na W, and Cho S, "Self-calibrated edge computation for unmodeled time-sensitive IoT offloading traffic", <i>IEEE Access</i>, vol. 8, pp. 110316-110323, 2020. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ACCESS.2020.3001572">IEEE</a>]</li>
+                <li class="student-item">Lakew DS, Sa'ad U, <b>Dao NN</b>, Na W, and Cho S, "Routing in flying ad hoc networks: A comprehensive survey", <i>IEEE Communications Surveys and Tutorials</i>, vol. 22, no. 2, pp. 1071-1120, 2020. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/COMST.2020.2982452">IEEE</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Na W, and Cho S, "Mobile cloudization storytelling: Current issues from an optimization perspective", <i>IEEE Internet Computing</i>, vol. 24, no. 1, pp. 39-47, 2020. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/MIC.2020.2965485">IEEE</a>]</li>
+                <li class="student-item">Na W, <b>Dao NN</b>, Kim J, Ryu ES, and Cho S, "Simulation and measurement: Feasibility study of tactile Internet applications for mmwave virtual reality", <i>ETRI Journal</i>, vol. 42, no. 2, pp. 163-174, 2020. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.4218/etrij.2019-0284">Wiley</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Vu DN, Masood A, Na W, and Cho S, "Reliable broadcasting for safety services in dense infrastructureless peer-aware communications", <i>Reliability Engineering and System Safety</i>, vol. 193, p. 106655, 2020. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.ress.2019.106655">Elsevier</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Na W, and Cho S, "IEEE 802.15.8: Infrastructureless peer-aware communications with fully distributed coordination", <i>IEEE Communications Standards Magazine</i>, vol. 3, no. 1, pp. 40-47, 2019. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/MCOMSTD.2019.1800031">IEEE</a>]</li>
+                <li class="student-item">Na W, Jang S, Lee Y, Park L, <b>Dao NN</b>, and Cho S, "Frequency resource allocation and interference management in mobile edge computing for an Internet of things system", <i>IEEE Internet of Things Journal</i>, vol. 6, no. 3, pp. 4910-4920, 2019. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JIOT.2018.2885348">IEEE</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Park M, Kim J, Paek J, and Cho S, "Resource-aware relay selection for inter-cell interference avoidance in 5G heterogeneous network for Internet of things systems", <i>Future Generation Computer Systems</i>, vol. 93, pp. 877-887, 2019. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.future.2018.03.037">Elsevier</a>]</li>
+                <li class="student-item">Vu DN, <b>Dao NN</b>, Jang Y, Na W, Kwon YB, Kang H, Jung JJ, and Cho S, "Joint energy and latency optimization for upstream IoT offloading services in fog radio access networks", <i>Transactions on Emerging Telecommunications Technologies</i>, vol. 30, no. 4, p. e3497, 2019. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1002/ett.3497">Wiley</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Vu DN, Na W, Kim J, and Cho S, "SGCO: Stabilized green crosshaul orchestration for dense IoT offloading services", <i>IEEE Journal on Selected Areas in Communications</i>, vol. 36, no. 11, pp. 2538-2548, 2018. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JSAC.2018.2874124">IEEE</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Sa'ad U, Vu VC, Tran QD, Ryu ES, and Cho S, "A softwarized paradigm for mobile virtual networks: Overcoming a lack of access infrastructure", <i>IEEE Vehicular Technology Magazine</i>, vol. 13, no. 4, pp. 106-115, 2018. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/MVT.2018.2866120">IEEE</a>]</li>
+                <li class="student-item">Na W, Lee Y, <b>Dao NN</b>, Vu DN, Masood A, and Cho S, "Directional link scheduling for real-time data processing in smart manufacturing system", <i>IEEE Internet of Things Journal</i>, vol. 5, no. 5, pp. 3661-3671, 2018. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/JIOT.2018.2865756">IEEE</a>]</li>
+                <li class="student-item">Mai L, <b>Dao NN</b>, and Park M, "Real-time task assignment approach leveraging reinforcement learning with evolution strategies for long-term latency minimization in fog computing", <i>Sensors</i>, vol. 18, no. 9, p. 2830, 2018. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.3390/s18092830">MDPI</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Vu DN, Lee Y, Cho S, Cho C, and Kim H, "Pattern-identified online task scheduling in multitier edge computing for industrial IoT services", <i>Mobile Information Systems</i>, vol. 2018, p. 2101206, 2018. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1155/2018/2101206">Hindawi</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Kim Y, Jeong S, Park M, and Cho S, "Achievable multi-security levels for lightweight IoT-enabled devices in infrastructureless peer-aware communications", <i>IEEE Access</i>, vol. 5, pp. 26743-26753, 2017. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ACCESS.2017.2777443">IEEE</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Park M, Kim J, and Cho S, "Adaptive MCS selection and resource planning for energy-efficient communication in LTE-M based IoT sensing platform", <i>PLoS ONE</i>, vol. 12, no. 8, p. e0182527, 2017. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1371/journal.pone.0182527">PLoS</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Lee J, Vu DN, Paek J, Kim J, Cho S, Chung KS, and Keum C, "Adaptive resource balancing for serviceability maximization in fog radio access networks", <i>IEEE Access</i>, vol. 5, pp. 14548-14559, 2017. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ACCESS.2017.2712138">IEEE</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Kim J, Park M, and Cho S, "Adaptive suspicious prevention for defending DoS attacks in SDN-based convergent networks", <i>PLoS ONE</i>, vol. 11, no. 8, p. e0160375, 2016. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1371/journal.pone.0160375">PLoS</a>]</li>
+                <li class="student-item">Na W, <b>Dao NN</b>, and Cho S, "Mitigating WiFi interference to improve throughput for in-vehicle infotainment networks", <i>IEEE Wireless Communications</i>, vol. 23, no. 1, pp. 22-28, 2016. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/MWC.2016.7422402">IEEE</a>]</li>
+                <li class="student-item">Na W, <b>Dao NN</b>, and Cho S, "Reliable multicasting service for densely deployed military sensor networks", <i>International Journal of Distributed Sensor Networks</i>, vol. 11, no. 8, p. 341912, 2015. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1155/2015/341912">Hindawi</a>]</li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- SLIDE: CONFERENCES -->
+          <section class="slide-section" id="conferences">
+            <div class="container">
+              <ol reversed style="list-style-type:decimal" class="journal-list">
+                <li class="student-item">Hoang TM, Luu TT, Nguyen QN, Nguyen QK, and <b>Dao NN</b>, "Energy-aware online fog scheduling for mixed agricultural sensing platforms", <i>International Conference on Ubiquitous and Future Networks (ICUFN)</i>, pp. 12-17, Milan, Italy, July 7-10, 2026. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ICUFN69619.2026.11628706">IEEE</a>]</li>
+                <li class="student-item">Lam SC, Vu Q, Tran DT, <b>Dao NN</b>, and Hoang TM, "Uplink cooperative NOMA with downlink energy harvesting in PPP-based ultra-dense networks", <i>International Conference on Information Networking (ICOIN)</i>, pp. 7-12, Hanoi, Vietnam, January 14-16, 2026. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ICOIN68469.2026.11480515">IEEE</a>]</li>
+                <li class="student-item">Samanta A, Truong TP, <b>Dao NN</b>, and Cho S, "Loss-aware adaptive load balancing scheme for IoT-enabled WBANs with QoS-factor", <i>International Conference on Intelligence of Things (ICIT)</i>, pp. 262-274, Da Nang, Vietnam, September 12-14, 2024. [<a target="_blank" rel="noopener noreferrer" href=" https://doi.org/10.1007/978-3-031-75593-4_24">Springer</a>]</li>
+                <li class="student-item">Truong TP, Tran AT, Tuong VD, <b>Dao NN</b>, and Cho S, "NOMA-enhanced quantized uplink multi-user MIMO communications", <i>IEEE International Conference on Computer Communications (INFOCOM)</i>, pp. 281-290, Vancouver, Canada, May 20-23, 2024. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/INFOCOM52122.2024.10621204">IEEE</a>]</li>
+                <li class="student-item">Truong TP, Nguyen TMT, Nguyen TV, <b>Dao NN</b>, and Cho S, "RSMA for uplink MIMO systems: DRL-based achievable system sum rate maximization", <i>IEEE Global Communications Conference (GLOBECOM) | Workshops on Artificial Intelligence Enabled Next Generation Wireless Networks (GLOBECOM Wkshps)</i>, pp. 878-883, Kuala Lumpur, Malaysia, December 4-8, 2023. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/GCWkshps58843.2023.10464584">IEEE</a>]</li>
+                <li class="student-item">Nguyen TH, Truong TP, <b>Dao NN</b>, Na W, Park H, and Park L, "Deep reinforcement learning-based partial task offloading in high altitude platform-aided vehicular networks", <i>International Conference on Information and Communication Technology Convergence (ICTC)</i>, pp. 1341-1346, Jeju island, Korea, October 19-21, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ICTC55196.2022.9952890">IEEE</a>] (<b>Best Paper Award</b>)</li>
+                <li class="student-item">Tran AT, Lakew DS, Tran NP, <b>Dao NN</b>, and Cho S, "Delay-constrained quality maximization in RSMA-based video streaming networks", <i>International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing (MobiHoc)</i>, pp. 276-280, Seoul, Korea, October 17-20, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1145/3492866.3558589">ACM</a>]</li>
+                <li class="student-item">Ha MQ, Phan VH, Nguyen BDQ, Nguyen HB, Do TH, Pham QD, and <b>Dao NN</b>, "Intelligent scene text recognition in streaming videos", <i>International Conference on Intelligence of Things (ICIT)</i>, pp. 356-365, Hanoi, Vietnam, August 17-19, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/978-3-031-15063-0_34">Springer</a>]</li>
+                <li class="student-item">Tuong VD, <b>Dao NN</b>, Noh W, and Cho S, "Dynamic time division duplexing for green Internet of things", <i>International Conference on Information Networking (ICOIN)</i>, pp. 356-368, Jeju island, Korea, January 12-15, 2022. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ICOIN53446.2022.9687184">IEEE</a>]</li>
+                <li class="student-item">Le BL, Lam GH, Nguyen XV, Nguyen TM, Duong QL, Tran QD, Do TH, and <b>Dao NN</b>, "A deep learning based traffic sign detection for intelligent transportation systems", <i>International Conference on Computational Data and Social Networks (CSoNet)</i>, pp. 129-137, Montreal, Canada, November 15-17, 2021. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1007/978-3-030-91434-9_12">Springer</a>]</li>
+                <li class="student-item">Lakew DS, Tran AT, <b>Dao NN</b>, and Cho S, "Intelligent offloading and resource allocation in HAP-assisted MEC networks", <i>International Conference on Information and Communication Technology Convergence (ICTC)</i>, pp. 1582-1587, Jeju island, Korea, October 20-22, 2021. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ICTC52510.2021.9621158">IEEE</a>] (<b>Best Paper Award</b>)</li>
+                <li class="student-item">Nguyen XV, Lam GH, Le QN, Duong QL, Nguyen TM, Le BL, Tran QD, Do TH, and <b>Dao NN</b>, "Intelligent augmented video streaming services using lightweight QR code scanner", <i>International Conference on Communication, Networks and Satellite (COMNETSAT)</i>, pp. 103-107, Purwokerto, Indonesia, July 17-18, 2021. [<a target="_blank" rel="noopener noreferrer" href="http://doi.org/10.1109/COMNETSAT53002.2021.9530819">IEEE</a>]</li>
+                <li class="student-item">Pham QD, Do TH, <b>Dao NN</b>, Na W, Lee C, and Cho S, "A feasible study of cube sensing organization map for cognitive spectrum allocation", <i>International Conference on Information Networking (ICOIN)</i>, pp. 858-863, Jeju island, Korea, January 13-16, 2021. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ICOIN50884.2021.9333998">IEEE</a>]</li>
+                <li class="student-item">Tran AT, Nguyen TV, Tuong VD, <b>Dao NN</b>, and Cho S, "On stalling minimization of adaptive bitrate video services in edge caching systems", <i>International Conference on Information Networking (ICOIN)</i>, pp. 115-116, Barcelona, Spain, January 7-10, 2020. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ICOIN48656.2020.9016606">IEEE</a>]</li>
+                <li class="student-item">Dinh NT, <b>Dao NN</b>, and Kim Y, "Sensing content correlation-aware in-network caching scheme at the edge for Internet of Things", <i>ACM Conference on Information-Centric Networking (ICN)</i>, pp. 161-162, Macao, China, September 24-26, 2019. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1145/3357150.3357413">ACM</a>]</li>
+                <li class="student-item">Vu DN, <b>Dao NN</b>, and Cho S, "Downlink sum-rate optimization leveraging Hungarian method in fog radio access networks", <i>International Conference on Information Networking (ICOIN)</i>, pp. 56-60, Chiang Mai, Thailand, January 10-12, 2018. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ICOIN.2018.8343083">IEEE</a>]</li>
+                <li class="student-item"><b>Dao NN</b>, Park J, Park M, and Cho S, "A feasible method to combat against DDoS attack in SDN network", <i>International Conference on Information Networking (ICOIN)</i>, pp. 309-311, Siem Reap, Cambodia, January 12-14, 2015. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1109/ICOIN.2015.7057902">IEEE</a>]</li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- SLIDE: PATENTS -->
+          <section class="slide-section" id="patents">
+            <div class="container">
+              <ol reversed style="list-style-type:decimal" class="patent-list">
+                <li class="student-item">Cho S, <b>Dao NN</b>, and Hong W, "Method for controlling adaptive bitrate streaming", <i>Korean patent KR102854354</i>, August 29, 2025. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.8080/1020220170764">KIPRIS</a>]</li>
+                <li class="student-item">Cho S, Vu DN, and <b>Dao NN</b>, "The method for scheduling tasks in real time using pattern-identification in multitier edge computing and the system thereof", <i>Korean patent KR102068676</i>, January 15, 2020. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.8080/1020180089619">KIPRIS</a>]</li>
+                <li class="student-item">Cho S, Vu DN, and <b>Dao NN</b>, "Dynamic resource orchestration for fog-enabled industrial Internet of things networks", <i>Korean patent KR102056894</i>, December 17, 2019. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.8080/1020180088787">KIPRIS</a>]</li>
+                <li class="student-item">Cho S and <b>Dao NN</b>, "Method and apparatus for sharing secret key", <i>Korean patent KR101987411</i>, June 11, 2019. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.8080/1020170080723">KIPRIS</a>]</li>
+                <li class="student-item">Cho S, <b>Dao NN</b>, Park L, Lee J, Eom J, and Kim Y, "Network system for mobile virtual network operator based on software-defined networking and its operating method", <i>Korean patent KR101905665</i>, October 10, 2018. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.8080/1020160172376">KIPRIS</a>]</li>
+                <li class="student-item">Cho S, <b>Dao NN</b>, Park L, Jang S, Eom J, and Kim Y, "Method and apparatus for adaptive parameter selection for sensor network", <i>Korean patent KR101871492</i>, June 28, 2018. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.8080/1020160177991">KIPRIS</a>]</li>
+                <li class="student-item">Cho S, Na W, Bae H, Yu J, Kim T, Lee J, Lee Y, Vatandas Z, Yoon J, Park J, <b>Dao NN</b>, Baek J, Jang S, Kim G, and Kim D, "Digital signage and method for transmitting data to thereof", <i>Korean patent KR101628905</i>, June 10, 2016. [<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.8080/1020150021122">KIPRIS</a>]</li>
+              </ol>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- =======================================================
+           FOOTER
+      ======================================================== -->
+      <footer>
+        © 2026 FUN Lab, Hallym University
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- =======================================================
+       FLOATING CHAT
+  ======================================================== -->
+  <div class="floating-chat">
+    <a target="_blank" rel="noopener noreferrer" href="https://t.me/nhungocdao" target="_blank" class="telegram-floating" title="Contact via Telegram">
+      <i class="fa-brands fa-telegram"></i>
+    </a>
+  </div>
+
+  <!-- =======================================================
+       VANILLA JAVASCRIPT SLIDER IMPLEMENTATION
+  ======================================================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const track = document.getElementById("slider-track");
+      const slides = Array.from(document.querySelectorAll(".slide-section"));
+      const navBtns = Array.from(document.querySelectorAll(".nav-btn"));
+
+      let currentIndex = 0;
+      let isDragging = false;
+      let startPos = 0;
+      let currentTranslate = 0;
+      let prevTranslate = 0;
+      let animationID;
+
+      const navHoverColors = ["var(--fun-blue)", "var(--fun-orange)", "var(--fun-green)"];
+      const randomNavColor = () => navHoverColors[Math.floor(Math.random() * navHoverColors.length)];
+      navBtns.forEach((btn) => {
+        btn.addEventListener("pointerenter", (event) => {
+          if (event.pointerType === "touch") return;
+          btn.style.setProperty("--nav-hover-color", randomNavColor());
+        });
+      });
+
+      // 1. Navigation Click Listeners
+      navBtns.forEach((btn, index) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const hoveredColor = e.detail > 0 && e.pointerType !== "touch" && btn.matches(":hover")
+            ? btn.style.getPropertyValue("--nav-hover-color")
+            : "";
+          goToSlide(index, true, hoveredColor || randomNavColor());
+        });
+      });
+
+      // 2. Update Height Based on Active Slide
+      function updateHeight() {
+        const activeSlide = slides[currentIndex];
+        if(activeSlide) {
+            const newHeight = activeSlide.offsetHeight;
+            document.getElementById("slider-container").style.height = newHeight + "px";
+        }
+      }
+
+      // Height observation immediately when the page loads
+      const resizeObserver = new ResizeObserver(() => updateHeight());
+      slides.forEach(slide => resizeObserver.observe(slide));
+
+      const images = document.querySelectorAll('.slider-container img');
+      images.forEach(img => {
+          if (img.complete) updateHeight();
+          else img.addEventListener('load', updateHeight);
+      });
+
+      // 3. Update UI State Function
+      function updateUI(selectedColor) {
+        navBtns.forEach((btn, idx) => {
+          const isActive = idx === currentIndex;
+          if (isActive && (selectedColor || !btn.classList.contains("active") || !btn.dataset.selectedColor)) {
+            btn.style.setProperty("--nav-selected-color", selectedColor || randomNavColor());
+            btn.dataset.selectedColor = "true";
+          }
+          btn.classList.toggle("active", isActive);
+        });
+      }
+
+      // 4. Go to Slide Function
+      function goToSlide(index, updateHash = false, selectedColor = "") {
+        if (index < 0) index = 0;
+        if (index >= slides.length) index = slides.length - 1;
+
+        currentIndex = index;
+        currentTranslate = currentIndex * -100;
+        prevTranslate = currentTranslate;
+        
+        track.style.transition = "transform 0.4s cubic-bezier(.22, .61, .36, 1)";
+        track.style.transform = `translateX(${currentTranslate}%)`;
+        
+        updateUI(selectedColor);
+        updateHeight();
+
+        if (updateHash) {
+          const targetHash = slides[currentIndex].id;
+          history.pushState(null, null, `#${targetHash}`);
+        }
+        
+        const activeNavBtn = navBtns[currentIndex];
+        if (activeNavBtn) {
+          activeNavBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      }
+
+      // 5. Hash Routing (Browser Back/Forward)
+      function handleHashChange() {
+        const hash = window.location.hash.substring(1);
+        if (hash) {
+          const targetIndex = slides.findIndex(slide => slide.id === hash);
+          if (targetIndex !== -1) {
+            goToSlide(targetIndex, false);
+            return;
+          }
+        }
+        
+        // Default on open is 'members'
+        const defaultIndex = slides.findIndex(slide => slide.id === 'members');
+        if (defaultIndex !== -1) {
+            goToSlide(defaultIndex, false);
+        }
+      }
+      
+      window.addEventListener("hashchange", handleHashChange);
+      
+      handleHashChange();
+      
+      window.addEventListener("resize", updateHeight);
+
+      // 6. Keyboard Accessibility
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") goToSlide(currentIndex - 1, true);
+        else if (e.key === "ArrowRight") goToSlide(currentIndex + 1, true);
+        else if (e.key === "Home") goToSlide(0, true);
+        else if (e.key === "End") goToSlide(slides.length - 1, true);
+      });
+
+      // 7. Touch and Drag Support
+      function getPositionX(event) {
+        return event.type.includes("mouse") ? event.pageX : event.touches[0].clientX;
+      }
+
+      function touchStart(event) {
+        if(event.type.includes("mouse")) event.preventDefault();
+        
+        isDragging = true;
+        startPos = getPositionX(event);
+        animationID = requestAnimationFrame(animation);
+        track.style.transition = "none";
+      }
+
+      function touchMove(event) {
+        if (isDragging) {
+          const currentPosition = getPositionX(event);
+          const diffX = currentPosition - startPos;
+          const diffPercentage = (diffX / track.clientWidth) * 100;
+          currentTranslate = prevTranslate + diffPercentage;
+        }
+      }
+
+      function touchEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        cancelAnimationFrame(animationID);
+        
+        const movedBy = currentTranslate - prevTranslate;
+
+        if (movedBy < -15 && currentIndex < slides.length - 1) currentIndex += 1;
+        if (movedBy > 15 && currentIndex > 0) currentIndex -= 1;
+
+        goToSlide(currentIndex, true);
+      }
+
+      function animation() {
+        track.style.transform = `translateX(${currentTranslate}%)`;
+        if (isDragging) requestAnimationFrame(animation);
+      }
+
+      track.addEventListener("mousedown", touchStart);
+      track.addEventListener("touchstart", touchStart, { passive: true });
+      
+      track.addEventListener("mousemove", touchMove);
+      track.addEventListener("touchmove", touchMove, { passive: true });
+      
+      track.addEventListener("mouseup", touchEnd);
+      track.addEventListener("touchend", touchEnd);
+      track.addEventListener("mouseleave", () => {
+        if (isDragging) touchEnd();
+      });
+
+    });
+  </script>
+
+<!-- Default Statcounter code for the FUN Lab -->
+<script type="text/javascript">
+var sc_project=12714332; 
+var sc_invisible=1; 
+var sc_security="8873dfa3"; 
+</script>
+<script type="text/javascript"
+src="https://www.statcounter.com/counter/counter.js"
+async></script>
+<noscript><div class="statcounter"><a title="Web Analytics"
+href="https://statcounter.com/" target="_blank"><img
+class="statcounter"
+src="https://c.statcounter.com/12714332/0/8873dfa3/1/"
+alt="Web Analytics"
+referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+</body>
+</html>
